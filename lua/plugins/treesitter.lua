@@ -16,6 +16,8 @@ return {
         "lua",
         "vim",
         "php",
+        "phpdoc",
+        "sql",
         "html",
         "css",
         "markdown",

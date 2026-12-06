@@ -1,12 +1,13 @@
 return {
   "mfussenegger/nvim-dap",
   config = function()
-    require "astronvim.plugins.configs.nvim-dap"
+    -- AstroNvim's default config (vscode launch.json parser) is a function: it must be called
+    require "astronvim.plugins.configs.nvim-dap"()
     local dap = require "dap"
     dap.adapters.php = {
       type = "executable",
-      command = "node",
-      args = { vim.fn.stdpath "data" .. "/mason/packages/php-debug-adapter/extension/out/phpDebug.js" },
+      -- Mason's launcher shim, independent of the package's internal file layout
+      command = vim.fn.stdpath "data" .. "/mason/bin/php-debug-adapter",
     }
     dap.configurations.php = {
       {
